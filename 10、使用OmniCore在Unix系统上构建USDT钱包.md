@@ -181,7 +181,16 @@ rpcconnect=127.0.0.1
 
 # Minimize to the system tray
 #minimizetotray=1  
-
+---------------------------------------------------------------------------------------------------------------------------------------------------------
 # 返回到上一层
 cd ..
 ./omnicored -txindex=1   //查看下/root文件夹下是否有 .bitcoin文件夹,如果有表示成功了
+# 查看钱包同步数据
+./omnicore-cli getblockcount
+# 设置快捷命令
+vim /etc/profile
+export PATH=$PATH:/data/omnicore/src
+source /etc/profile
+
+//启动钱包命令
+omnicored -txindex=1
