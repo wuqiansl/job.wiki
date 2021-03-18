@@ -75,3 +75,20 @@ mongoimport --db users --collection contacts --file contacts.json
 3、开始导入json格式的文件：注意是在bin目录下， 而不是在客户端shell运行mongoimport命令。
 ./mongoimport --db taobao --collection dress --file /home/test/taobao.json
 ~~~
+# mongo备份带个集合
+~~~shell
+mongoexport -h dbhost -d dbname -c collectionname -f collectionKey -o dbdirectory
+例：mongoexport -h dbhost -d ABC -c future -o future
+-h: MongoDB所在服务器地址
+-d: 需要恢复的数据库实例
+-c: 需要恢复的集合
+-f: 需要导出的字段(省略为所有字段)
+-o: 表示导出的文件名
+~~~
+# 单个集合恢复
+~~~shell
+mongoimport -d dbhost -c collectionname –type csv –headerline –file
+-type: 指明要导入的文件格式
+-headerline: 批明不导入第一行，因为第一行是列名
+-file: 指明要导入的文件路径
+~~~
