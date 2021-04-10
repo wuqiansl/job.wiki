@@ -56,7 +56,9 @@ PrivateTmp=true
 [Install]
 WantedBy=multi-user.target
 
-注意：ExecStart配置成自己的路径，保存退出
+注意：ExecStart配置成自己的路径，保存退出  
+设置软链接
+ln -s /usr/local/redis/bin/redis-cli /usr/bin/redis-cli
 systemctl daemon-reload
 systemctl start redis.service
 systemctl enable redis.service
